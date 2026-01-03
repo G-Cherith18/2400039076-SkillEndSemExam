@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Img Upload & Preview</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+    img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #444;
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+
+<h2>Upload Profile Picture</h2>
+
+<input type="file" accept="image/*" id="imageInput">
+<br>
+<img id="preview" src="" alt="Image Preview">
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+
+// Load saved image from localStorage
+if (localStorage.getItem("profilePic")) {
+    preview.src = localStorage.getItem("profilePic");
+}
+
+// When image is selected
+imageInput.addEventListener("change", function () {
+    const file = this.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function () {
+        preview.src = reader.result;
+        localStorage.setItem("profilePic", reader.result);
+    };
+
+    if (file) {
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</body>
+</html>
